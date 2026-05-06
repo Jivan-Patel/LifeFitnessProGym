@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --color-bg-primary: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-bg-tertiary: #1a1a1a;
+  --color-accent: #FFD400;
+  --color-accent-light: #FFE77A;
+  --color-accent-dark: #CCA300;
+  --color-on-accent: #111111;
+  --color-text-primary: #FFFFFF;
+  --color-text-muted: #A0A0A0;
+  --color-text-subtle: #666666;
+  --color-border: #222222;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-light);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+/* Gradient Text Utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Card Utility */
+.glass-card {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+}
+
+/* Pulse animation for WhatsApp button */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Image hover zoom */
+.img-zoom {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-zoom:hover {
+  transform: scale(1.08);
+}
+
+/* Smooth gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(10, 10, 10, 0.5) 40%,
+    rgba(10, 10, 10, 0.85) 75%,
+    rgba(10, 10, 10, 1) 100%
+  );
+}
+
+/* Accent gradient background */
+.accent-gradient {
+  background: linear-gradient(135deg, var(--color-accent-dark), var(--color-accent));
+  color: var(--color-on-accent) !important;
+  transition: background 220ms ease, color 220ms ease, filter 220ms ease;
+}
+
+.accent-gradient:hover {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  filter: brightness(0.98);
+}
+
+/* Ensure SVG/icons inside accent areas use currentColor for proper contrast */
+.accent-gradient svg,
+.accent-gradient .lucide {
+  color: inherit;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Hover states that apply accent background should switch text/icons to dark for readability */
+.hover\:bg-accent:hover,
+.hover\:bg-accent-light:hover,
+.hover\:bg-accent-dark:hover {
+  color: var(--color-on-accent) !important;
+}
+.hover\:bg-accent:hover svg,
+.hover\:bg-accent-light:hover svg,
+.hover\:bg-accent-dark:hover svg {
+  color: var(--color-on-accent) !important;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* Glow effect */
+.glow-accent {
+  box-shadow: 0 0 30px rgba(255, 212, 0, 0.28), 0 0 60px rgba(255, 212, 0, 0.12);
+}
